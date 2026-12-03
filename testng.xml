@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org">
+<suite name="Suite Completa de Automatizacion">
+    <test name="Pruebas de Login Web">
+        <classes>
+            <class name="tests.LoginTest"/>
+            <class name="tests.AngularLoginTest"/>
+        </classes>
+    </test>
+</suite>
