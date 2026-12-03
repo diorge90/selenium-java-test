@@ -22,12 +22,17 @@ public class LoginTest {
 
     @Test
     public void validarLoginExitoso() {
-        // Ejecutamos la acción usando el Page Object
         loginPage.iniciarSesion("standard_user", "secret_sauce");
+        Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"), "El inicio de sesión falló");
+    }
 
-        // Validamos con TestNG que la URL cambió a la página de inventario
-        String urlActual = driver.getCurrentUrl();
-        Assert.assertTrue(urlActual.contains("inventory.html"), "El inicio de sesión falló");
+    @Test
+    public void validarLoginFallido() {
+        loginPage.iniciarSesion("usuario_invalido", "clave_mal");
+
+        // Espera a que aparezca el banner de error y valida su texto
+        String errorActual = loginPage.obtenerMensajeError();
+        Assert.assertTrue(errorActual.contains("Username and password do not match"), "No apareció el mensaje esperado");
     }
 
     @AfterMethod

@@ -3,23 +3,28 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class LoginPage {
-    private WebDriver driver;
+public class LoginPage extends BasePage {
 
-    // 1. Localizadores de los elementos de la pantalla
+    // Localizadores
     private By campoUsuario = By.id("user-name");
     private By campoPassword = By.id("password");
     private By botonLogin = By.id("login-button");
+    private By mensajeError = By.cssSelector("h3[data-test='error']");
 
-    // 2. Constructor que recibe el navegador desde el test
+    // Constructor que pasa el driver a BasePage
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
     }
 
-    // 3. Acciones que el usuario puede hacer en esta página
+    // Acciones usando los métodos seguros con espera explícita
     public void iniciarSesion(String usuario, String password) {
-        driver.findElement(campoUsuario).sendKeys(usuario);
-        driver.findElement(campoPassword).sendKeys(password);
-        driver.findElement(botonLogin).click();
+        escribir(campoUsuario, usuario);
+        escribir(campoPassword, password);
+        hacerClic(botonLogin);
+    }
+
+    public String obtenerMensajeError() {
+        return obtenerTexto(mensajeError);
     }
 }
+
