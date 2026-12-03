@@ -14,14 +14,6 @@ public class AngularLoginTest {
     private WebDriver driver;
     private AngularLoginPage angularPage;
 
-//    @BeforeMethod
-//    public void configurar() {
-//        driver = new ChromeDriver();
-//        driver.manage().window().maximize();
-//        driver.get("https://rahulshettyacademy.com/loginpagePractise/");
-//        angularPage = new AngularLoginPage(driver);
-//    }
-
 
     @BeforeMethod
     public void configurar() {

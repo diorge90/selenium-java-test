@@ -16,7 +16,7 @@ jobs:
       - name: Descargar codigo
         uses: actions/checkout@v4
 
-      # 2. Instala Java 21 en el servidor
+      # 2. Instala Java 22 en el servidor
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:

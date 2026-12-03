@@ -13,13 +13,6 @@ public class LoginTest {
     private WebDriver driver;
     private LoginPage loginPage;
 
-//    @BeforeMethod
-//    public void configurarNavegador() {
-//        driver = new ChromeDriver();
-//        driver.manage().window().maximize();
-//        driver.get("https://saucedemo.com");
-//        loginPage = new LoginPage(driver);
-//    }
 
     @BeforeMethod
     public void configurar() {
