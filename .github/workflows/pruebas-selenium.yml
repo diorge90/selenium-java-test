@@ -1,0 +1,41 @@
+name: Ejecucion Automatica de Pruebas Selenium
+
+# Se ejecuta cada vez que haces Push a la rama main o master
+on:
+  push:
+    branches: [ "main", "master" ]
+  # También permite ejecutarlo manualmente con un botón desde GitHub
+  workflow_dispatch:
+
+jobs:
+  ejecutar-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Descarga tu código del repositorio
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      # 2. Instala Java 21 en el servidor
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      # 3. Instala Google Chrome en el servidor Linux
+      - name: Instalar Google Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      # 4. Ejecuta tu suite testng.xml usando Maven
+      - name: Ejecutar pruebas con Maven y TestNG
+        run: mvn test
+
+      # 5. Guarda los reportes HTML de TestNG para que puedas descargarlos
+      - name: Subir reporte de TestNG
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas-testng
+          path: target/surefire-reports/

@@ -2,6 +2,7 @@ package tests;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -12,9 +13,26 @@ public class LoginTest {
     private WebDriver driver;
     private LoginPage loginPage;
 
+//    @BeforeMethod
+//    public void configurarNavegador() {
+//        driver = new ChromeDriver();
+//        driver.manage().window().maximize();
+//        driver.get("https://saucedemo.com");
+//        loginPage = new LoginPage(driver);
+//    }
+
     @BeforeMethod
-    public void configurarNavegador() {
-        driver = new ChromeDriver();
+    public void configurar() {
+        ChromeOptions options = new ChromeOptions();
+        // Si se ejecuta en GitHub Actions (CI), activa modo sin pantalla
+        if (System.getenv("CI") != null) {
+            options.addArguments("--headless=new");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+            options.addArguments("--window-size=1920,1080");
+        }
+
+        driver = new ChromeDriver(options);
         driver.manage().window().maximize();
         driver.get("https://saucedemo.com");
         loginPage = new LoginPage(driver);
