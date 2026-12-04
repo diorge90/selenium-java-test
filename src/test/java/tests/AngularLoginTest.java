@@ -1,33 +1,17 @@
 package tests;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import pages.AngularLoginPage;
 
-public class AngularLoginTest {
-    private WebDriver driver;
+public class AngularLoginTest extends BaseTest {
     private AngularLoginPage angularPage;
 
 
     @BeforeMethod
     public void configurar() {
-        ChromeOptions options = new ChromeOptions();
-        // Si se ejecuta en GitHub Actions (CI), activa modo sin pantalla
-        if (System.getenv("CI") != null) {
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-            options.addArguments("--window-size=1920,1080");
-        }
-
-        driver = new ChromeDriver(options);
-        driver.manage().window().maximize();
         driver.get("https://rahulshettyacademy.com/loginpagePractise/");
         angularPage = new AngularLoginPage(driver);
     }
@@ -57,10 +41,5 @@ public class AngularLoginTest {
         }
     }
 
-    @AfterMethod
-    public void cerrar() {
-        if (driver != null) {
-            driver.quit();
-        }
-    }
+
 }

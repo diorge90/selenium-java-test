@@ -35,6 +35,21 @@
             <artifactId>slf4j-simple</artifactId>
             <version>2.0.16</version>
         </dependency>
+
+        <!-- Reportes visuales profesionales -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>5.1.2</version>
+        </dependency>
+
+<!--        &lt;!&ndash; Utilidad para guardar archivos e imágenes &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>commons-io</groupId>-->
+<!--            <artifactId>commons-io</artifactId>-->
+<!--            <version>2.18.0</version>-->
+<!--        </dependency>-->
+
     </dependencies>
 
     <build>

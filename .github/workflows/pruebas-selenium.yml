@@ -33,9 +33,9 @@ jobs:
         run: mvn test
 
       # 5. Guarda los reportes HTML de TestNG para que puedas descargarlos
-      - name: Subir reporte de TestNG
+      - name: Subir reporte de TestNG y ExtentReports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: reporte-pruebas-testng
-          path: target/surefire-reports/
+            name: reporte-pruebas-visual
+            path: target/reportes/
