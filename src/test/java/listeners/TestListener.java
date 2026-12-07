@@ -12,6 +12,7 @@ import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 import tests.BaseTest;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -48,18 +49,24 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestFailure(ITestResult result) {
-        testReport.get().log(Status.FAIL, "La prueba falló: " + result.getThrowable());
+        // 1. Registra el fallo (usa el mismo nombre de variable que en onTestSuccess)
+        testReport.get().log(Status.FAIL, "Prueba fallida: " + result.getThrowable());
 
-        // Obtiene el driver de la prueba que falló y toma captura de pantalla
-        Object instanciaTest = result.getInstance();
-        WebDriver driver = ((BaseTest) instanciaTest).getDriver();
+        // 2. Toma captura SOLO si la prueba hereda de BaseTest (pruebas Web)
+        if (result.getInstance() instanceof BaseTest) {
+            BaseTest baseTest = (BaseTest) result.getInstance();
+            WebDriver driver = baseTest.getDriver();
 
-        if (driver != null) {
-            String rutaCaptura = tomarCaptura(driver, result.getMethod().getMethodName());
-            // Adjunta la imagen directamente dentro del reporte HTML
-            testReport.get().addScreenCaptureFromPath(rutaCaptura);
+            if (driver != null) {
+                String rutaCaptura = tomarCaptura(driver, result.getMethod().getMethodName());
+                if (rutaCaptura != null) {
+                    testReport.get().addScreenCaptureFromPath(rutaCaptura);
+                }
+            }
         }
     }
+
+
 
     @Override
     public void onFinish(ITestContext context) {
