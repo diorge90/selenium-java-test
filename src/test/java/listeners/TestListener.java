@@ -3,6 +3,8 @@ package listeners;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
+import com.aventstack.extentreports.markuputils.CodeLanguage;
+import com.aventstack.extentreports.markuputils.MarkupHelper;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 import org.openqa.selenium.OutputType;
@@ -91,5 +93,15 @@ public class TestListener implements ITestListener {
         }
         return rutaRelativa;
     }
+
+    // Prueba de API pueda enviarle su respuesta formateada en un bloque de código dentro del reporte
+    public static void adjuntarJsonEnReporte(String titulo, String json) {
+        if (testReport.get() != null && json != null && !json.isEmpty()) {
+            testReport.get().info(titulo);
+            testReport.get().info(MarkupHelper.createCodeBlock(json, CodeLanguage.JSON));
+        }
+    }
+
+
 }
 
