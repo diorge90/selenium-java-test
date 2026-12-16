@@ -14,9 +14,9 @@ import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 import tests.BaseTest;
+import utils.AwsS3Uploader;
 
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
@@ -88,7 +88,12 @@ public class TestListener implements ITestListener {
             archivoDestino.getParentFile().mkdirs();
             File captura = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
             Files.copy(captura.toPath(), archivoDestino.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException e) {
+
+            // --- NUEVO: Subir la misma captura a AWS S3 ---
+            AwsS3Uploader.subirEvidencia(archivoDestino, nombreArchivo);
+
+        } catch (Exception e) { // Cambiamos IOException por Exception para capturar también errores de AWS
+            System.err.println("Error al guardar o subir evidencia a S3: " + e.getMessage());
             e.printStackTrace();
         }
         return rutaRelativa;
