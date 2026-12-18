@@ -24,6 +24,6 @@ phases:
 reports:
   testng-reports:
     files:
-      - '**/testng-results.xml'
-    base-directory: 'target/surefire-reports'
+      - '**/TEST-*.xml'
+    base-directory: 'target/surefire-reports/junitreports'
     file-format: JUNITXML
