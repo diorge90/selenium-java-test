@@ -1,0 +1,29 @@
+version: 0.2
+
+env:
+  variables:
+    CI: "true"
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+    commands:
+      - echo "Instalando Google Chrome estable..."
+      - wget -q "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb"
+      - apt-get update -y
+      - apt-get install -y ./google-chrome-stable_current_amd64.deb
+      - rm -f google-chrome-stable_current_amd64.deb
+      - google-chrome --version
+
+  build:
+    commands:
+      - echo "Ejecutando suite de pruebas Selenium con Maven..."
+      - mvn test -Dmaven.compiler.release=17
+
+reports:
+  testng-reports:
+    files:
+      - '**/testng-results.xml'
+    base-directory: 'target/surefire-reports'
+    file-format: JUNITXML
